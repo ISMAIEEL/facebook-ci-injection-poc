@@ -1,0 +1,21 @@
+name: CI Runner PoC
+
+on:
+  push:
+    branches:
+      - '*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run integration test runner
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          DUMMY_SECRET: ${{ secrets.DUMMY_SECRET }}
+        run: |
+          echo "[+] Starting PoC"
+          python3 integration_test_runner_ci_poc.py
