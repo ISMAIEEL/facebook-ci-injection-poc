@@ -10,9 +10,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Run vulnerable command
+      - name: Simulate injected TEST_NAME
         run: |
+          TEST_NAME='feature_x; echo " arbitrary code executed" > injected.txt'
           echo "[DEBUG] TEST_NAME is: $TEST_NAME"
-          echo "Running test for: $TEST_NAME"
-          # Simulate the vulnerable subprocess.call(shell=True)
           bash -c "echo Running test: $TEST_NAME"
+          echo "Contents of workspace after command:"
+          ls -l
