@@ -17,3 +17,4 @@ jobs:
           bash -c "echo Running test: $TEST_NAME"
           echo "Contents of workspace after command:"
           ls -l
+          cat injected.txt || echo "No injected.txt created"
